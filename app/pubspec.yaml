@@ -1,0 +1,14 @@
+name: app
+description: app module
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  splash_screen:
+    path: ../feature/splash_screen/
+  home_page:
+    path: ../feature/home_page/

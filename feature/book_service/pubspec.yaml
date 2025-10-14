@@ -1,0 +1,12 @@
+name: book_service
+description: book_service module
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+#  home_page:
+#    path: ../../feature/home_page/

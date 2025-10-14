@@ -9,20 +9,25 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.onAnimationComplete});
 
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  SplashScreenState createState() => SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class SplashScreenState extends State<SplashScreen> {
   bool showMainContent = false;
 
   @override
   void initState() {
     super.initState();
     // Переход на главную страницу через 1 секунды
+
     Future.delayed(Duration(seconds: 1), () {
-      setState(() {
-        showMainContent = true;
-      });
+
+      if (mounted) {
+        setState(() {
+          showMainContent = true;
+        });
+      }
+
     });
   }
 
@@ -31,6 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
     // Navigate after animation finishes (2 seconds for animation)
     Future.delayed(const Duration(seconds: 2), () {
       widget.onAnimationComplete?.call();
+      // Navigator.of(context).pushReplacementNamed('/home');
     });
   }
 
@@ -53,10 +59,10 @@ class AnimationFrame extends StatefulWidget {
   const AnimationFrame({super.key, this.onAnimationComplete});
 
   @override
-  _AnimationFrameState createState() => _AnimationFrameState();
+  AnimationFrameState createState() => AnimationFrameState();
 }
 
-class _AnimationFrameState extends State<AnimationFrame>
+class AnimationFrameState extends State<AnimationFrame>
     with TickerProviderStateMixin {
   late AnimationController _controllerStudiya;
   late Animation<double> _animationStudiya;
@@ -102,10 +108,22 @@ class _AnimationFrameState extends State<AnimationFrame>
       vsync: this,
     );
 
+    _controllerPavla.addStatusListener( (status) {
+      if (status == AnimationStatus.completed) {
+        _onAnimationComplete();
+      }
+    });
+
     _animationPavla = Tween<double>(
       begin: 150.0,
       end: 50.0,
     ).animate(CurvedAnimation(parent: _controllerPavla, curve: Curves.easeOut));
+  }
+
+  void _onAnimationComplete() {
+    if (mounted) {
+      Navigator.of(context).pushReplacementNamed('/home');
+    }
   }
 
   Future<void> _startAnimation() async {
@@ -139,7 +157,7 @@ class _AnimationFrameState extends State<AnimationFrame>
           height: 100,
           decoration: BoxDecoration(
             border: Border.all(
-              color: Colors.white.withOpacity(_animationFrame.value),
+              color: Color.fromRGBO(255, 255, 255, _animationFrame.value),
               width: 2,
             ),
             color: Colors.transparent,

@@ -12,3 +12,5 @@ dependencies:
     path: ../feature/splash_screen/
   home_page:
     path: ../feature/home_page/
+  book_service:
+    path: ../feature/book_service/

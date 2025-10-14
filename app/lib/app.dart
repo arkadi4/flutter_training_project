@@ -1,5 +1,7 @@
+import 'package:book_service/book_service_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:splash_screen/splash_wrapper.dart';
+import 'package:home_page/home_screen.dart';
+import 'package:splash_screen/splash_screen.dart';
 
 class MyApp extends StatelessWidget {
 
@@ -12,7 +14,12 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: SplashWrapper(),
+      routes: {
+        '/': (context) => SplashScreen(),
+        '/home': (context) => HomeScreen(),
+        '/book_service': (context) => BookServiceScreen(),
+      },
+      initialRoute: '/book_service',
       debugShowCheckedModeBanner: false,
     );
   }
